@@ -8,6 +8,8 @@
 #include "imgui.h"
 #include <stack>
 
+#include <glm/gtc/type_ptr.hpp>
+
 static const int kImGuiMargin = 10;
 
 

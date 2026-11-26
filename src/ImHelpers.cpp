@@ -72,8 +72,8 @@ bool ofxImGui::BeginWindow(const std::string& name, Settings& settings, bool col
 	// Push a new list of names onto the stack.
 	windowOpen.usedNames.push(std::vector<std::string>());
 
-	ImGui::SetNextWindowPos(settings.windowPos, settings.lockPosition? ImGuiCond_Always : ImGuiCond_Appearing);
-	ImGui::SetNextWindowSize(settings.windowSize, ImGuiCond_Appearing);
+    ImGui::SetNextWindowPos(ImVec2(settings.windowPos.x,settings.windowPos.y), settings.lockPosition? ImGuiCond_Always : ImGuiCond_Appearing);
+    ImGui::SetNextWindowSize(ImVec2(settings.windowSize.x,settings.windowSize.y), ImGuiCond_Appearing);
 	//ImGui::SetNextWindowCollapsed(collapse, ImGuiCond_Appearing);
 	return ImGui::Begin(name.c_str(), open, ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize | (collapse ? 0 : ImGuiWindowFlags_NoCollapse));
 }
@@ -92,8 +92,8 @@ bool ofxImGui::BeginWindow(const std::string& name, Settings& settings, ImGuiWin
 	// Push a new list of names onto the stack.
 	windowOpen.usedNames.push(std::vector<std::string>());
 
-	ImGui::SetNextWindowPos(settings.windowPos, settings.lockPosition? ImGuiCond_Always : ImGuiCond_Appearing);
-	ImGui::SetNextWindowSize(settings.windowSize, ImGuiCond_Appearing);
+    ImGui::SetNextWindowPos(ImVec2(settings.windowPos.x,settings.windowPos.y), settings.lockPosition? ImGuiCond_Always : ImGuiCond_Appearing);
+    ImGui::SetNextWindowSize(ImVec2(settings.windowSize.x,settings.windowSize.y), ImGuiCond_Appearing);
 	ImGui::SetNextWindowCollapsed(!(flags & ImGuiWindowFlags_NoCollapse), ImGuiCond_Appearing);
 	return ImGui::Begin(name.c_str(), open, flags);
 }
@@ -109,8 +109,8 @@ void ofxImGui::EndWindow(Settings& settings)
 
 	settings.windowBlock = false;
 
-	settings.windowPos = ImGui::GetWindowPos();
-	settings.windowSize = ImGui::GetWindowSize();
+    settings.windowPos = ofVec2f(ImGui::GetWindowPos().x,ImGui::GetWindowPos().y);
+    settings.windowSize = ofVec2f(ImGui::GetWindowSize().x,ImGui::GetWindowSize().y);
 	settings.mouseOverGui |= ImGui::IsWindowHovered(ImGuiHoveredFlags_AnyWindow);
 	ImGui::End();
 
@@ -441,7 +441,7 @@ bool ofxImGui::AddParameter(ofParameter<std::string>& parameter, size_t maxChars
 //--------------------------------------------------------------
 bool ofxImGui::AddParameter(ofParameter<void>& parameter, float width)
 {
-	if (ImGui::Button(GetUniqueName(parameter), glm::vec2(width, 0.0f)))
+    if (ImGui::Button(GetUniqueName(parameter), ImVec2(width, 0.0f)))
 	{
 		parameter.trigger();
 		return true;
@@ -826,7 +826,7 @@ void ofxImGui::AddImage(const ofBaseHasTexture& hasTexture, const ofVec2f& size)
 void ofxImGui::AddImage(const ofTexture& texture, const ofVec2f& size)
 {
 	ImTextureID textureID = GetImTextureID(texture);
-	ImGui::Image(textureID, size);
+    ImGui::Image(textureID, ImVec2(size.x,size.y));
 }
 
 #if OF_VERSION_MINOR >= 10
@@ -841,7 +841,7 @@ void ofxImGui::AddImage(const ofBaseHasTexture& hasTexture, const glm::vec2& siz
 void ofxImGui::AddImage(const ofTexture& texture, const glm::vec2& size)
 {
     ImTextureID textureID = GetImTextureID(texture);
-    ImGui::Image(textureID, size);
+    ImGui::Image(textureID, ImVec2(size.x,size.y));
 }
 
 #endif
